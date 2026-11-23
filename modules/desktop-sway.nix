@@ -99,6 +99,24 @@
   # Also previously implied by GNOME: mounting a USB stick from the tray.
   services.udisks2.enable = true;
 
+  # File manager: Thunar. GTK3, no background daemon of its own and no
+  # desktop shell pulled in behind it -- the lightest GUI file manager that
+  # still renders the Catppuccin GTK theme correctly. The plugins provide
+  # right-click "extract here" and removable-media handling; xarchiver (in
+  # environment.systemPackages below) is the backend the archive plugin
+  # delegates to.
+  programs.thunar = {
+    enable = true;
+    plugins = with pkgs; [
+      thunar-archive-plugin
+      thunar-volman
+    ];
+  };
+
+  # Trash, network shares and MTP devices for Thunar. udisks2 above is only
+  # the mounting mechanism; gvfs is what exposes it to GTK applications.
+  services.gvfs.enable = true;
+
   environment.systemPackages = with pkgs; [
     # The launcher is albert, declared in packages.nix, bound to $mod+d and
     # started by the sway config. fuzzel was used first and dropped on request;
@@ -121,6 +139,11 @@
     networkmanagerapplet # nm-applet --indicator
     lxqt.lxqt-policykit # authorisation prompts; nothing provides them otherwise
     udiskie # automount + tray
+
+    # Thunar helpers: thumbnails for images/PDFs, and the archive manager its
+    # context menu delegates to (keep both next to Thunar's module above).
+    tumbler
+    xarchiver
 
     # Display layout, for when the DP-2 / HDMI-A-1 arrangement needs changing
     wdisplays

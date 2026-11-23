@@ -79,11 +79,11 @@
     # the compositor anyway (`albert toggle`).
     albert
 
-    # The macOS-alike theme suite. Also declared in modules/home.nix, which is
-    # what actually applies them; kept here so SDDM and XWayland clients find
-    # them outside the user profile too.
+    # WhiteSur icons are still the icon set, and apple-cursor the pointer;
+    # both are applied from modules/home.nix. The GTK theme itself is now
+    # Catppuccin Mocha there, so whitesur-gtk-theme is deliberately not
+    # installed.
     whitesur-icon-theme
-    whitesur-gtk-theme
     apple-cursor
 
     # Gaming

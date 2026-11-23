@@ -170,6 +170,8 @@ for_window [class="^VirtualBox"] floating enable
 
 ### Keys
 bindsym $mod+Return exec $term
+# File manager (Thunar). Shift+F so it does not collide with $mod+f fullscreen.
+bindsym $mod+Shift+f exec thunar
 bindsym $mod+Shift+a kill
 bindsym $mod+d exec $menu
 
