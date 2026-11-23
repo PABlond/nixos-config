@@ -20,6 +20,7 @@
       # Bumps flake.lock only. Review the diff, then `rebuild`; if it turns
       # out badly, `git revert` the lock commit.
       update = "nix flake update --flake /home/alex/dev/nixos-config";
+      mouse_battery ="echo \"Mouse battery : $(cat /sys/class/power_supply/hidpp_battery_0/capacity)% ($(cat /sys/class/power_supply/hidpp_battery_0/status))\"";
     };
 
     ohMyZsh = {
