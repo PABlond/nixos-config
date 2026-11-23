@@ -9,7 +9,10 @@ exec --no-startup-id xfce4-panel
 exec --no-startup-id xset s off -dpms
 #exec --no-startup-id xbindkeys
 
-exec_always feh --bg-scale ~/.config/i3/wallpaper.jpg
+# Reuse the Sway background (placed by modules/home.nix from wallpapers/):
+# there is only one wallpaper in the repo, and an i3/wallpaper.jpg was never
+# installed, so this line used to run feh against a missing file.
+exec_always feh --bg-scale ~/.config/sway/wallpaper
 exec --no-startup-id picom --config ~/.config/picom/picom.conf -b
 
 set $refresh_i3status killall -SIGUSR1 i3status
