@@ -125,6 +125,42 @@ the package and the reason it left are resolved.
 The takeaway for the next one: write down the removal *condition*, check it
 periodically, and do not assume a stale workaround fails safely.
 
+## The Windows VM lives outside this repo
+
+`virtualisation.virtualbox.host.enable` brings VirtualBox back on a reinstall,
+but the VM's own settings are in `~/VirtualBox VMs/w11-/w11-.vbox`, which this
+repo does not track. They were tuned on 2026-12-04 after a performance hunt and
+are worth reapplying:
+
+```sh
+VBoxManage modifyvm w11- --cpus 6            # was 4, on a 6-core Ryzen 5 3600
+VBoxManage modifyvm w11- --vram 256          # was 121 MB
+VBoxManage modifyvm w11- --accelerate-3d off # was on -- see below
+VBoxManage setextradata w11- GUI/Seamless false
+```
+
+**3D acceleration off is the important one.** With it on, the guest's Direct3D 11
+was translated to Vulkan on the host through DXVK, and the session log showed
+`D3D11DeviceFeatures: External memory features not supported`, meaning no
+zero-copy path: every frame was copied through system memory. Measured per
+thread inside the running VM process:
+
+```
+with 3D on          with 3D off
+  98.0%  VMSVGA FIFO    nothing above 0.5%
+  37.0%  EMT-5
+   4.0%  dxvk-cs
+```
+
+One host core pinned permanently by the virtual GPU's command thread, while the
+threads actually executing Windows (`EMT-*`) sat at 5-7%. Everything the guest
+drew queued behind it, which is why the whole VM felt slow even with no
+application running and why closing PokerTracker changed nothing. Winamax and
+PokerTracker are 2D applications; 3D acceleration buys them nothing here.
+
+`GUI/Seamless false` is there because seamless mode cannot work under a tiling
+compositor -- see the window rules in `dotfiles/sway/config`.
+
 ## Reinstalling from scratch
 
 `nixos-rebuild switch` from a live USB does **not** do this. It would rebuild
