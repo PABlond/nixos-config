@@ -254,8 +254,14 @@ bindsym $mod+Shift+ccedilla   move container to workspace number 9
 bindsym $mod+Shift+agrave     move container to workspace number 10
 
 ### Media keys
-bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ +10%
-bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ -10%
+#
+# The volume rocker is to be used the other way round from how it is wired:
+# the left key should lower and the right one raise. Swap the two actions here
+# rather than remapping the keyboard at the evdev/hwdb level -- the PRIMAX
+# exposes its volume keys on more than one HID interface, and the binding is
+# the one place that covers all of them (and any other keyboard) at once.
+bindsym XF86AudioRaiseVolume exec pactl set-sink-volume @DEFAULT_SINK@ -10%
+bindsym XF86AudioLowerVolume exec pactl set-sink-volume @DEFAULT_SINK@ +10%
 bindsym XF86AudioMute exec pactl set-sink-mute @DEFAULT_SINK@ toggle
 bindsym XF86AudioMicMute exec pactl set-source-mute @DEFAULT_SOURCE@ toggle
 
