@@ -92,6 +92,13 @@
     # Network
     tailscale
 
+    # Wi-Fi diagnostics. Added 2026-12-04 while tracking down VM lag that
+    # turned out to be the adapter's power saving: `iw dev <if> get power_save`
+    # and `iw dev <if> link` are what showed an excellent -32 dBm link with
+    # zero retries sitting at 62 ms average latency. nmcli does not report
+    # either of those.
+    iw
+
     # Misc
     qbittorrent
     rpi-imager
